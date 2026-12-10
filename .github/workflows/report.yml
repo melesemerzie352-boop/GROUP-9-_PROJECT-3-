@@ -1,0 +1,34 @@
+
+name: Automatic Report Generator
+
+on:
+  workflow_dispatch:
+
+  schedule:
+    - cron: '0 9 * * *'
+
+jobs:
+  generate-report:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+
+      - name: Generate report
+        run: |
+          mkdir -p reports
+
+          echo "AUTOMATIC REPOSITORY REPORT" > reports/report.txt
+          echo "Repository: $GITHUB_REPOSITORY" >> reports/report.txt
+          echo "Branch: $GITHUB_REF_NAME" >> reports/report.txt
+          echo "Event: $GITHUB_EVENT_NAME" >> reports/report.txt
+          echo "Date: $(date -u)" >> reports/report.txt
+
+          echo "Report generated successfully!"
+
+      - name: Upload report
+        uses: actions/upload-artifact@v6
+        with:
+          name: automatic-repository-report
+          path: reports/report.txt
