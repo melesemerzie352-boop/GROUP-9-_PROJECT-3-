@@ -11,7 +11,7 @@ jobs:
 
     steps:
       - name: Checkout repository code
-        uses: actions/checkout@v4
+       uses: actions/checkout@v5
 
       - name: Run a simple command
         run: echo "CI Running"
@@ -22,7 +22,7 @@ jobs:
           echo "CI Pipeline executed successfully." >> report.txt
 
       - name: Upload report artifact
-        uses: actions/upload-artifact@v4
+        uses: uses: actions/upload-artifact@v6
         with:
           name: my-ci-report
           path: report.txt
