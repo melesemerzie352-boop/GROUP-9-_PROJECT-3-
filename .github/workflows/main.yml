@@ -1,0 +1,28 @@
+
+name: My First CI Pipeline
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository code
+        uses: actions/checkout@v4
+
+      - name: Run a simple command
+        run: echo "CI Running"
+
+      - name: Create a report file
+        run: |
+          echo "My First GitHub Actions Workflow" > report.txt
+          echo "CI Pipeline executed successfully." >> report.txt
+
+      - name: Upload report artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: my-ci-report
+          path: report.txt
